@@ -8,7 +8,7 @@ const [books, setBooks] = useState([
 ]);
 
 const [newBook , setNewBook]=useState({title:'',author:'',});
-const [allBooks,setAllBooks]=useState(books);
+
 
 
 function handleInputChange(event){
@@ -20,7 +20,7 @@ function handleInputChange(event){
 
 function handleSubmit(event){
     event.preventDefault()
-    setAllBooks([...books,allBooks,]);
+    setBooks([...books, newBook]);
     setNewBook({title:'',author:''})
 }
 
@@ -44,7 +44,7 @@ return(
 <div className="bookCardsDiv">
   <h2>my books</h2>
 
-  {allBooks.map((oneBook) => (
+  {books.map((oneBook) => (
     <div key={oneBook.title}>
       title: {oneBook.title}
       author: {oneBook.author}
